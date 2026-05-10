@@ -4,9 +4,10 @@
 #include "Transport.h"
 
 class Bicycle : public Transport {
-    public:
-        Bicycle();
-        void Move() override;
+public:
+    Bicycle(int s, string t);
+
+    void Move() override;
 };
 
 #endif

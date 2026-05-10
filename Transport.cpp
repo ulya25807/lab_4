@@ -2,27 +2,31 @@
 #include <iostream>
 #include <string>
 
-Transport::Transport()
-{
-    speed = 5;
-    type = "Transport";
-}
-
-Transport::~Transport() {}
-
-void Transport::SetSpeed(int s)
-{
-    speed = s;
-}
-
-void Transport::SetSpeed(int s, std::string t)
-{
+Transport::Transport(int s, string t) {
     speed = s;
     type = t;
 }
 
-void Transport::Move()
-{
-    std::cout << type << " move at a speed of " 
-    << speed << " km/h" << std::endl;
+Transport::~Transport() {}
+
+void Transport::SetData(int s) {
+    speed = s;
+}
+
+void Transport::SetData(string t) {
+    type = t;
+}
+
+int Transport::GetSpeed() {
+    return speed;
+}
+
+
+string Transport::GetType() {
+    return type;
+}
+
+void Transport::Move() {
+    std::cout << type << " is moving at a speed of " 
+    << speed << " km/h." << std::endl;
 }

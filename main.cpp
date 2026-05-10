@@ -3,26 +3,29 @@
 #include "ElectricCar.h"
 #include "Tesla.h"
 #include "Bicycle.h"
+#include <iostream>
 
 int main() {
-    Transport t;
-    Car c;
-    ElectricCar ec;
-    Tesla tesla;
-    Bicycle b;
+    Car car(80, "BMW");
+    ElectricCar electric(120, "Nissan Leaf", 75);
+    Tesla tesla(250, "Tesla Model S", 90);
+    Bicycle bike(25, "Rover");
 
-    t.Move();
-    std::cout << std::endl;
-    c.Move();
-    std::cout << std::endl;
-    ec.Charge();
-    ec.Move();
-    std::cout << std::endl;
-    tesla.Charge();
+    std::cout << "=== Moving ===" << std::endl;
+    car.Move();
+    electric.Move();
     tesla.Move();
+    bike.Move();
+
     std::cout << std::endl;
-    b.Move();
+    std::cout << "=== Charging (only for electric cars) ===" << std::endl;
+    electric.Charge(20);
+    tesla.Charge(15);
+    
+    std::cout << std::endl;
+    std::cout << "=== After charging (only for electric cars) ===" << std::endl;
+    electric.Move();
+    tesla.Move();
 
     return 0;
 }
-

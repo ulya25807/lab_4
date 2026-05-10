@@ -2,18 +2,24 @@
 #define TRANSPORT_H
 
 #include <iostream>
-#include <string>
+
+using std::string;
 
 class Transport {
-    protected:
-        int speed;
-        std::string type;
-    public:
-        Transport();
-        virtual ~Transport();
-        void SetSpeed(int s);
-        void SetSpeed(int s, std::string t);
-        virtual void Move();
+private:
+    int speed;
+    string type;
+public:
+    Transport(int s, string t);  //constructor
+    virtual ~Transport();
+
+    void SetData(int s);  //setters      
+    void SetData(string t);
+
+    int GetSpeed();  //getters
+    string GetType();
+    
+    virtual void Move();  //method
 };
 
 #endif

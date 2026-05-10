@@ -1,14 +1,9 @@
 #include "Car.h"
 #include <iostream>
 
-Car::Car()
-{
-    speed = 60;
-    type = "Car";
-}
+Car::Car(int s, string t) : Transport(s, t) {}
 
-void Car::Move()
-{
-    std::cout << type << " move: vroom-vroom at a speed of "
-    << speed << " km/h" << std::endl;
+void Car::Move() {
+    std::cout << GetType() << " is doing wroom-wroom at a speed of " << GetSpeed()
+    << " km/h." << std::endl;
 }
